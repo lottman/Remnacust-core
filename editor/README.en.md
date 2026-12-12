@@ -2,7 +2,7 @@
 
 # Remnacust configuration editor
 
-The validator and schema are built from the current **Remnacust Core 1.1.21 / Xray v26.11.9**. Rebuild and ship them together after changing Core; updating the source version does not replace the panel's previous WASM. The production editor interface lives in [Remnacust-panel](https://github.com/lottman/Remnacust-panel/tree/main/panel/frontend). This directory contains the Go/WASM build and standalone Monaco example.
+The validator and schema are built from the current **Remnacust Core 1.1.24 / Xray v26.11.9**. Rebuild and ship them together after changing Core; updating the source version does not replace the panel's previous WASM. The production editor interface lives in [Remnacust-panel](https://github.com/lottman/Remnacust-panel/tree/main/panel/frontend). This directory contains the Go/WASM build and standalone Monaco example.
 
 ## Install ready components
 
@@ -16,7 +16,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/lottman/Remnacust-installer/
 
 The panel selects custom or default assets from its global mode. `go/build-remnacust.sh` prepares custom Core; [go/build-default.py](go/build-default.py), with `--source-archive` and `--output`, builds `default.wasm`, `xray.default.schema.json` and provenance from pinned official Xray v26.11.9 with reviewed security dependency updates. The two asset sets are not interchangeable; switching editor mode requires a page reload.
 
-Development requires Go 1.27.4, Python 3, Node.js 26.13 LTS and the panel frontend dependencies. Clone the panel beside Core, then run from this repository root:
+Development requires Go 1.27.5, Python 3, Node.js 26.15 LTS and the panel frontend dependencies. Clone the panel beside Core, then run from this repository root:
 
 ```bash
 bash editor/go/build-remnacust.sh

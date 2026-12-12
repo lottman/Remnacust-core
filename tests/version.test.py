@@ -16,7 +16,7 @@ assert metadata['version'] == expected
 assert 'v' + wire == metadata['upstreamVersion'], 'REALITY wire version differs from the reviewed upstream baseline'
 modules = (root / 'xray/go.mod').read_text()
 for dependency in metadata.get('dependencySecurityUpdates', []):
-    declared = re.search(r'^\s*' + re.escape(dependency['module']) + r'\s+(\S+)\s*$', modules, re.MULTILINE)
+    declared = re.search(r'^\s*' + re.escape(dependency['module']) + r'\s+(\S+)(?: // indirect)?\s*$', modules, re.MULTILINE)
     assert declared and declared.group(1) == dependency['version'], 'Dependency provenance differs from go.mod: ' + dependency['module']
 output = subprocess.check_output([sys.argv[1], 'version'], text=True)
 security_toolchain = metadata.get('toolchainSecurityUpdate', {}).get('version')

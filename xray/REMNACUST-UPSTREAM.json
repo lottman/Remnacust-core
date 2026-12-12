@@ -21,9 +21,9 @@
     "legacy XDNS name/type/settings.addr",
     "legacy XDRIVE outbound segment announcements"
   ],
-  "version": "1.1.23",
+  "version": "1.1.24",
   "upstreamPatches": [],
-  "checkedAt": "2026-11-15",
+  "checkedAt": "2026-12-12",
   "pendingRelease": false,
   "upstreamRef": "refs/tags/v26.11.9",
   "updatePolicy": "published-official-releases-only",
@@ -31,8 +31,8 @@
     {
       "module": "golang.org/x/net",
       "previousVersion": "v0.61.0",
-      "version": "v0.62.0",
-      "source": "https://go.googlesource.com/net/+/refs/tags/v0.62.0",
+      "version": "v0.65.0",
+      "source": "https://go.googlesource.com/net/+/refs/tags/v0.65.0",
       "reports": [
         "GO-2026-6617",
         "GO-2026-6612",
@@ -46,14 +46,14 @@
     {
       "module": "google.golang.org/grpc",
       "previousVersion": "v1.85.0-dev.0.20260825072537-93e31b48545e",
-      "version": "v1.85.0",
-      "source": "https://github.com/grpc/grpc-go/releases/tag/v1.85.0"
+      "version": "v1.86.0",
+      "source": "https://github.com/grpc/grpc-go/tree/v1.86.0"
     },
     {
       "module": "golang.org/x/crypto/x509roots/fallback",
       "previousVersion": "v0.0.0-20261020153306-9f2b28d4331a",
-      "version": "v0.0.0-20261113174652-9ccaac6145fb",
-      "source": "https://go.googlesource.com/crypto/+/9ccaac6145fb",
+      "version": "v0.0.0-20261211175646-6ecee1051c3c",
+      "source": "https://go.googlesource.com/crypto/+/6ecee1051c3c",
       "toolchain": "go1.27.4"
     },
     {
@@ -73,8 +73,8 @@
     {
       "module": "golang.org/x/crypto",
       "previousVersion": "v0.58.0",
-      "version": "v0.59.0",
-      "source": "https://go.googlesource.com/crypto/+/refs/tags/v0.59.0",
+      "version": "v0.61.0",
+      "source": "https://go.googlesource.com/crypto/+/refs/tags/v0.61.0",
       "reports": [
         "GO-2026-5932"
       ]
@@ -82,8 +82,8 @@
     {
       "module": "golang.org/x/exp",
       "previousVersion": "v0.0.0-20260603202125-055de637280b",
-      "version": "v0.0.0-20261113113407-e3970619a1a4",
-      "source": "https://go.googlesource.com/exp/+/e3970619a1a4"
+      "version": "v0.0.0-20261211212107-2c960c75c82f",
+      "source": "https://go.googlesource.com/exp/+/2c960c75c82f"
     },
     {
       "module": "golang.org/x/sync",
@@ -94,8 +94,8 @@
     {
       "module": "golang.org/x/sys",
       "previousVersion": "v0.49.0",
-      "version": "v0.50.0",
-      "source": "https://go.googlesource.com/sys/+/refs/tags/v0.50.0"
+      "version": "v0.51.0",
+      "source": "https://go.googlesource.com/sys/+/refs/tags/v0.51.0"
     },
     {
       "module": "golang.org/x/time",
@@ -114,14 +114,43 @@
       "previousVersion": "v0.0.0-20250521234502-f333402bd9cb",
       "version": "v0.0.0-20261024220952-b3bc704ef0ee",
       "source": "https://git.zx2c4.com/wireguard-go/commit/?id=b3bc704ef0ee21a36298601a9e1e5ff90377ac52"
+    },
+    {
+      "module": "github.com/miekg/dns",
+      "previousVersion": "v1.1.73",
+      "version": "v1.1.74",
+      "source": "https://github.com/miekg/dns/tree/v1.1.74"
+    },
+    {
+      "module": "lukechampine.com/blake3",
+      "previousVersion": "v1.4.1",
+      "version": "v1.5.3",
+      "source": "https://github.com/lukechampine/blake3/tree/v1.5.3"
+    },
+    {
+      "module": "golang.org/x/text",
+      "previousVersion": "v0.44.0",
+      "version": "v0.45.0",
+      "source": "https://go.googlesource.com/text/+/refs/tags/v0.45.0"
+    },
+    {
+      "module": "golang.org/x/tools",
+      "previousVersion": "v0.52.1-0.20261106145633-d407941a339a",
+      "version": "v0.54.0",
+      "source": "https://go.googlesource.com/tools/+/refs/tags/v0.54.0"
     }
   ],
   "toolchainSecurityUpdate": {
-    "previousVersion": "go1.27.3",
-    "version": "go1.27.4",
-    "source": "https://go.dev/doc/devel/release#go1.27.4",
+    "previousVersion": "go1.27.4",
+    "version": "go1.27.5",
+    "source": "https://go.dev/doc/devel/release#go1.27.5",
     "reports": [
-      "GO-2026-6859"
+      "GO-2026-7052",
+      "GO-2026-7051",
+      "GO-2026-7049",
+      "GO-2026-7039",
+      "GO-2026-7038",
+      "GO-2026-7037"
     ]
   },
   "upstreamSourceZipSha256": "05623c5394d82870edcfdd9355169b05453da133544355012b2cd1874e67f100",

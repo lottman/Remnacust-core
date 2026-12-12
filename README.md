@@ -16,11 +16,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/lottman/Remnacust-installer/
 
 | Компонент | Версия |
 | --- | --- |
-| Core | [1.1.22](https://github.com/lottman/Remnacust-core/releases/tag/v1.1.22) |
+| Core | [1.1.24](https://github.com/lottman/Remnacust-core/releases/tag/v1.1.24) |
 | Основа Xray | [v26.11.9](https://github.com/XTLS/Xray-core/releases/tag/v26.11.9) |
-| Node | [1.1.37](https://github.com/lottman/Remnacust-node/releases/tag/v1.1.37) |
-| Панель и страница подписки | [1.1.7.126](https://github.com/lottman/Remnacust-panel/releases/tag/v1.1.7.126) |
-| Installer | [1.2.174](https://github.com/lottman/Remnacust-installer/releases/tag/v1.2.174) |
+| Node | [1.1.43](https://github.com/lottman/Remnacust-node/releases/tag/v1.1.43) |
+| Панель и страница подписки | [1.1.7.155](https://github.com/lottman/Remnacust-panel/releases/tag/v1.1.7.155) |
+| Installer | [1.2.200](https://github.com/lottman/Remnacust-installer/releases/tag/v1.2.200) |
 
 Основа — опубликованный официальный Xray v26.11.9, коммит `676eaf66f8f05d4d558ee7a74b4736623d3feeb9`. Происхождение: [REMNACUST-UPSTREAM.json](xray/REMNACUST-UPSTREAM.json); [изменения Core 1.1.22](docs/releases/1.1.22.md). Новые исходники в ветке не означают обновление опубликованного бинарника.
 
@@ -69,11 +69,11 @@ Node 1.1.37 включает два отдельных бинарника: custo
 
 ## Изменения Core 1.1.19
 
-Обновлены стабильные Go-зависимости и самостоятельный редактор на Node.js 26.13 LTS, React 19 и Mantine 9; Monaco использует проверенный DOMPurify. Добавлена отдельная сборка browser-валидатора pristine upstream для default-режима. Сохранены custom transports, patched uTLS/olcRTC и ограничения автономной работы. [Изменения выпуска](docs/releases/1.1.19.md).
+Обновлены стабильные Go-зависимости и самостоятельный редактор на Node.js 26.15 LTS, React 19 и Mantine 9; Monaco использует проверенный DOMPurify. Добавлена отдельная сборка browser-валидатора pristine upstream для default-режима. Сохранены custom transports, patched uTLS/olcRTC и ограничения автономной работы. [Изменения выпуска](docs/releases/1.1.19.md).
 
 ## Сборка и проверка
 
-Нужен **Go 1.27.4**. Клонируйте весь репозиторий: `xray/go.mod` использует относительные пути к `vendor/olcrtc` и `vendor/utls`. Имя модуля `github.com/xtls/xray-core` сохранено для совместимости импортов.
+Нужен **Go 1.27.5**. Клонируйте весь репозиторий: `xray/go.mod` использует относительные пути к `vendor/olcrtc` и `vendor/utls`. Имя модуля `github.com/xtls/xray-core` сохранено для совместимости импортов.
 
 ```bash
 git clone https://github.com/lottman/Remnacust-core.git
@@ -98,7 +98,7 @@ go test -race ./infra/conf ./core ./app/dispatcher ./app/stats ./app/stats/comma
 
 ## Редактор панели
 
-Схема и WASM используют те же строители конфигурации, что native Core. Сборка редактора требует Go 1.27.4, Node.js 26.13 LTS, Python 3 и зависимостей frontend панели; это инструменты разработки, а не требования к VPS. Соседний checkout панели определяется автоматически, другой путь задаётся через `REMNACUST_PANEL_SOURCE`.
+Схема и WASM используют те же строители конфигурации, что native Core. Сборка редактора требует Go 1.27.5, Node.js 26.15 LTS, Python 3 и зависимостей frontend панели; это инструменты разработки, а не требования к VPS. Соседний checkout панели определяется автоматически, другой путь задаётся через `REMNACUST_PANEL_SOURCE`.
 
 Из корня репозитория:
 

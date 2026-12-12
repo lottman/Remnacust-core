@@ -12,10 +12,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: 26.13.1
+          node-version: 26.15.0
           package-manager-cache: false
-      - name: Use npm 12.2.2
-        run: npm install --global --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org npm@12.2.2 && test "$(npm --version)" = "12.2.2"
+      - name: Use npm 12.2.3
+        run: npm install --global --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org npm@12.2.3 && test "$(npm --version)" = "12.2.3"
       - run: npm ci
       - run: npm audit --package-lock-only --audit-level=low
       - run: npm run typecheck
@@ -32,11 +32,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
           cache-dependency-path: xray/go.sum
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: 26.13.1
+          node-version: 26.15.0
           package-manager-cache: false
       - name: Require a published official upstream tag
         run: python3 ../tests/upstream-release-policy.test.py --verify-remote
@@ -63,7 +63,7 @@ jobs:
             -v "${{ github.workspace }}:/workspace:ro" \
             -v "$(go env GOMODCACHE):/go/pkg/mod" \
             -v "$(go env GOCACHE):/root/.cache/go-build" \
-            -w /workspace/xray golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d \
+            -w /workspace/xray golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb \
             go test -race -count=1 -run TestRuntimeOfflineQuotaIsolated -v ./app/proxyman/command
       - name: Verify CLI imports cannot replace a running node policy acknowledgement
         run: |
@@ -72,7 +72,7 @@ jobs:
             -v "${{ github.workspace }}:/workspace:ro" \
             -v "$(go env GOMODCACHE):/go/pkg/mod" \
             -v "$(go env GOCACHE):/root/.cache/go-build" \
-            -w /workspace/xray golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d \
+            -w /workspace/xray golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb \
             go test -race -count=1 -run TestHostPolicyImportsDoNotTouchNodeState -v ./app/dispatcher
       - name: Verify mandatory user quotas preserve live VLESS sessions and dynamic credentials
         run: |
@@ -81,7 +81,7 @@ jobs:
             -v "${{ github.workspace }}:/workspace:ro" \
             -v "$(go env GOMODCACHE):/go/pkg/mod" \
             -v "$(go env GOCACHE):/root/.cache/go-build" \
-            -w /workspace/xray golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d \
+            -w /workspace/xray golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb \
             go test -race -count=1 -timeout=90s -run '^TestRuntimeUserQuota' -v ./app/proxyman/command
       - name: Verify registered grants cannot spend staged credit or erase used credit
         run: |
@@ -90,7 +90,7 @@ jobs:
             -v "${{ github.workspace }}:/workspace:ro" \
             -v "$(go env GOMODCACHE):/go/pkg/mod" \
             -v "$(go env GOCACHE):/root/.cache/go-build" \
-            -w /workspace/xray golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d \
+            -w /workspace/xray golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb \
             go test -race -count=1 -timeout=90s -run '^TestRuntimeRegisteredQuotaIsolated$' -v ./app/proxyman/command
       - run: CGO_ENABLED=0 go build -trimpath -o /tmp/remnacust-xray ./main
       - run: python3 ../tests/version.test.py /tmp/remnacust-xray
@@ -152,14 +152,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
           cache-dependency-path: xray/go.sum
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: 26.13.1
+          node-version: 26.15.0
           package-manager-cache: false
-      - name: Use npm 12.2.2
-        run: npm install --global --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org npm@12.2.2 && test "$(npm --version)" = "12.2.2"
+      - name: Use npm 12.2.3
+        run: npm install --global --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org npm@12.2.3 && test "$(npm --version)" = "12.2.3"
       - name: Install pinned browser dependencies in a temporary directory
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
@@ -208,7 +208,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
           cache-dependency-path: xray/go.sum
       - run: go test -count=1 ./transport/internet/tls ./transport/internet/tcp ./transport/internet/websocket ./transport/internet/httpupgrade ./transport/internet/browser_dialer
       - run: go test -count=3 ./transport/internet/xdrive

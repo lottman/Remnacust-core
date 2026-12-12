@@ -16,11 +16,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/lottman/Remnacust-installer/
 
 | Component | Version |
 | --- | --- |
-| Core | [1.1.22](https://github.com/lottman/Remnacust-core/releases/tag/v1.1.22) |
+| Core | [1.1.24](https://github.com/lottman/Remnacust-core/releases/tag/v1.1.24) |
 | Xray base | [v26.11.9](https://github.com/XTLS/Xray-core/releases/tag/v26.11.9) |
-| Node | [1.1.37](https://github.com/lottman/Remnacust-node/releases/tag/v1.1.37) |
-| Panel and subscription page | [1.1.7.126](https://github.com/lottman/Remnacust-panel/releases/tag/v1.1.7.126) |
-| Installer | [1.2.174](https://github.com/lottman/Remnacust-installer/releases/tag/v1.2.174) |
+| Node | [1.1.43](https://github.com/lottman/Remnacust-node/releases/tag/v1.1.43) |
+| Panel and subscription page | [1.1.7.155](https://github.com/lottman/Remnacust-panel/releases/tag/v1.1.7.155) |
+| Installer | [1.2.200](https://github.com/lottman/Remnacust-installer/releases/tag/v1.2.200) |
 
 The base is published official Xray v26.11.9, commit `676eaf66f8f05d4d558ee7a74b4736623d3feeb9`. Provenance: [REMNACUST-UPSTREAM.json](xray/REMNACUST-UPSTREAM.json); see [Core 1.1.22 changes](docs/releases/1.1.22.md). New source in the branch does not mean the published binary has been updated.
 
@@ -69,11 +69,11 @@ Fixes Xera session retention, HTTP/3 header limits, Firefox versions and Client 
 
 ## Core 1.1.19 changes
 
-Updates stable Go dependencies and the standalone editor to Node.js 26.13 LTS, React 19 and Mantine 9; Monaco uses verified DOMPurify. Adds a separate pristine upstream browser validator build for default mode. Custom transports, patched uTLS/olcRTC and offline enforcement remain intact. [Release changes](docs/releases/1.1.19.md).
+Updates stable Go dependencies and the standalone editor to Node.js 26.15 LTS, React 19 and Mantine 9; Monaco uses verified DOMPurify. Adds a separate pristine upstream browser validator build for default mode. Custom transports, patched uTLS/olcRTC and offline enforcement remain intact. [Release changes](docs/releases/1.1.19.md).
 
 ## Build and validation
 
-**Go 1.27.4** is required. Clone the whole repository: `xray/go.mod` uses relative paths to `vendor/olcrtc` and `vendor/utls`. The module name `github.com/xtls/xray-core` is retained for import compatibility.
+**Go 1.27.5** is required. Clone the whole repository: `xray/go.mod` uses relative paths to `vendor/olcrtc` and `vendor/utls`. The module name `github.com/xtls/xray-core` is retained for import compatibility.
 
 ```bash
 git clone https://github.com/lottman/Remnacust-core.git
@@ -98,7 +98,7 @@ Run network checks in an isolated Linux environment. [Build guide](docs/BUILDING
 
 ## Panel editor
 
-The schema and WASM use the same configuration builders as native Core. Editor builds require Go 1.27.4, Node.js 26.13 LTS, Python 3 and the panel frontend dependencies; these are development tools rather than VPS requirements. An adjacent panel checkout is detected automatically; set `REMNACUST_PANEL_SOURCE` for another location.
+The schema and WASM use the same configuration builders as native Core. Editor builds require Go 1.27.5, Node.js 26.15 LTS, Python 3 and the panel frontend dependencies; these are development tools rather than VPS requirements. An adjacent panel checkout is detected automatically; set `REMNACUST_PANEL_SOURCE` for another location.
 
 From the repository root:
 
