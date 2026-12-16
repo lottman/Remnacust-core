@@ -23,9 +23,9 @@ require (
 	github.com/xtls/reality v0.0.0-20261108101329-4bb46b2afd8b
 	github.com/yuin/gopher-lua v1.1.2
 	go4.org/netipx v0.0.0-20231129151722-fdeea329fbba
-	golang.org/x/crypto v0.61.0
-	golang.org/x/crypto/x509roots/fallback v0.0.0-20261211175646-6ecee1051c3c
-	golang.org/x/exp v0.0.0-20261211212107-2c960c75c82f
+	golang.org/x/crypto v0.62.0
+	golang.org/x/crypto/x509roots/fallback v0.0.0-20261215175312-e3d827ec6894
+	golang.org/x/exp v0.0.0-20261214193729-c46b427933ef
 	golang.org/x/net v0.65.0
 	golang.org/x/sync v0.25.0
 	golang.org/x/sys v0.51.0
@@ -45,13 +45,14 @@ require (
 	github.com/huin/goupnp v1.2.0 // indirect
 	github.com/jackpal/go-nat-pmp v1.0.2 // indirect
 	github.com/juju/ratelimit v1.0.2 // indirect
-	github.com/klauspost/compress v1.20.4 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/koron/go-ssdp v0.0.4 // indirect
 	github.com/libp2p/go-netroute v0.2.1 // indirect
 	github.com/molecule-man/go-brrr v1.2.0 // indirect
-	github.com/pion/dtls/v3 v3.1.5 // indirect
+	github.com/pion/dtls/v3 v3.1.16 // indirect
 	github.com/pion/logging v0.2.4 // indirect
 	github.com/pion/transport/v4 v4.1.0 // indirect
+	github.com/pion/transport/v5 v5.0.0 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/vishvananda/netns v0.0.5 // indirect
 	github.com/wlynxg/anet v0.0.5 // indirect

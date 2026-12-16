@@ -16,7 +16,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/lottman/Remnacust-installer/
 
 | Component | Version |
 | --- | --- |
-| Core | [1.1.24](https://github.com/lottman/Remnacust-core/releases/tag/v1.1.24) |
+| Core | [1.1.25](https://github.com/lottman/Remnacust-core/releases/tag/v1.1.25) |
 | Xray base | [v26.11.9](https://github.com/XTLS/Xray-core/releases/tag/v26.11.9) |
 | Node | [1.1.43](https://github.com/lottman/Remnacust-node/releases/tag/v1.1.43) |
 | Panel and subscription page | [1.1.7.155](https://github.com/lottman/Remnacust-panel/releases/tag/v1.1.7.155) |

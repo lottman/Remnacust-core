@@ -20,7 +20,8 @@ assert manifest['upstreamCommit'] == '676eaf66f8f05d4d558ee7a74b4736623d3feeb9'
 assert manifest['configurationSourceSha256'] == '01666deb53beae1df9df9fccbca8e807dc7405996cc8a368c1be6713c26e7cba'
 assert {entry['module']: entry['version'] for entry in manifest['dependencyOverrides']} == {
     'github.com/gorilla/websocket': 'v1.5.4-0.20250319132907-e064f32e3674',
-    'github.com/klauspost/compress': 'v1.20.4', 'golang.org/x/crypto': 'v0.61.0'}
+    'github.com/pion/dtls/v3': 'v3.1.16',
+    'github.com/klauspost/compress': 'v1.21.0', 'golang.org/x/crypto': 'v0.62.0'}
 
 
 def rejected(action, message):
@@ -57,6 +58,8 @@ with tempfile.TemporaryDirectory(prefix='remnacust-upstream-security-test-') as 
         (source / name).write_bytes(originals[name])
     print('PASS modified original modules or builders are rejected before replacing either lockfile')
 
+    rejected(lambda: apply_updates(source, dict(manifest, additionalIndirectModules=[])), 'Unexpected indirect')
+    assert (source / 'go.mod').read_bytes() == originals['go.mod']
     security = workspace / 'security'
     shutil.copytree(SECURITY, security)
     for name in ['go.mod', 'go.sum']:

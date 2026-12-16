@@ -56,6 +56,14 @@ def apply_updates(source, manifest, security=SECURITY):
         if expected.count(before + b'\n') + expected.count(before + b' // indirect\n') != 1:
             raise RuntimeError('Unexpected upstream module version: ' + update['module'])
         expected = expected.replace(before, after, 1)
+    transport = [{'module': 'github.com/pion/transport/v5', 'version': 'v5.0.0',
+                  'source': 'https://github.com/pion/transport/releases/tag/v5.0.0'}]
+    if manifest.get('additionalIndirectModules') != transport:
+        raise RuntimeError('Unexpected indirect security dependency')
+    anchor = b'\tgithub.com/pion/transport/v4 v4.1.0 // indirect\n'
+    if expected.count(anchor) != 1:
+        raise RuntimeError('Unexpected upstream transport dependency')
+    expected = expected.replace(anchor, anchor + b'\tgithub.com/pion/transport/v5 v5.0.0 // indirect\n', 1)
     if expected != (security / 'go.mod').read_bytes():
         raise RuntimeError('Security overrides change more than the reviewed module versions')
     for name in ['go.mod', 'go.sum']:

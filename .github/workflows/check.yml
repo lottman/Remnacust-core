@@ -106,7 +106,7 @@ jobs:
             --previous-sha256 01f466f71a63339906d7d99bad297ea0c0363c41a88974a999eab843f08705a3
       - run: python3 ../tests/geoip-routing.integration.py /tmp/remnacust-xray
       - run: python3 ../tests/device-revoke.integration.py /tmp/remnacust-xray
-      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
       - run: govulncheck ./...
       - name: Verify standard core security dependency overlay
         working-directory: .

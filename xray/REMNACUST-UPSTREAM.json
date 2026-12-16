@@ -21,9 +21,9 @@
     "legacy XDNS name/type/settings.addr",
     "legacy XDRIVE outbound segment announcements"
   ],
-  "version": "1.1.24",
+  "version": "1.1.25",
   "upstreamPatches": [],
-  "checkedAt": "2026-12-12",
+  "checkedAt": "2026-12-16",
   "pendingRelease": false,
   "upstreamRef": "refs/tags/v26.11.9",
   "updatePolicy": "published-official-releases-only",
@@ -52,9 +52,9 @@
     {
       "module": "golang.org/x/crypto/x509roots/fallback",
       "previousVersion": "v0.0.0-20261020153306-9f2b28d4331a",
-      "version": "v0.0.0-20261211175646-6ecee1051c3c",
-      "source": "https://go.googlesource.com/crypto/+/6ecee1051c3c",
-      "toolchain": "go1.27.4"
+      "version": "v0.0.0-20261215175312-e3d827ec6894",
+      "source": "https://go.googlesource.com/crypto/+/e3d827ec6894",
+      "toolchain": "go1.27.5"
     },
     {
       "module": "github.com/apernet/quic-go",
@@ -73,8 +73,8 @@
     {
       "module": "golang.org/x/crypto",
       "previousVersion": "v0.58.0",
-      "version": "v0.61.0",
-      "source": "https://go.googlesource.com/crypto/+/refs/tags/v0.61.0",
+      "version": "v0.62.0",
+      "source": "https://go.googlesource.com/crypto/+/refs/tags/v0.62.0",
       "reports": [
         "GO-2026-5932"
       ]
@@ -82,8 +82,8 @@
     {
       "module": "golang.org/x/exp",
       "previousVersion": "v0.0.0-20260603202125-055de637280b",
-      "version": "v0.0.0-20261211212107-2c960c75c82f",
-      "source": "https://go.googlesource.com/exp/+/2c960c75c82f"
+      "version": "v0.0.0-20261214193729-c46b427933ef",
+      "source": "https://go.googlesource.com/exp/+/c46b427933ef"
     },
     {
       "module": "golang.org/x/sync",
@@ -138,6 +138,29 @@
       "previousVersion": "v0.52.1-0.20261106145633-d407941a339a",
       "version": "v0.54.0",
       "source": "https://go.googlesource.com/tools/+/refs/tags/v0.54.0"
+    },
+    {
+      "module": "github.com/klauspost/compress",
+      "previousVersion": "v1.20.4",
+      "version": "v1.21.0",
+      "source": "https://github.com/klauspost/compress/releases/tag/v1.21.0",
+      "reports": [
+        "GO-2026-6865"
+      ]
+    },
+    {
+      "module": "github.com/pion/dtls/v3",
+      "previousVersion": "v3.1.15",
+      "version": "v3.1.16",
+      "source": "https://github.com/pion/dtls/releases/tag/v3.1.16",
+      "reports": [
+        "GO-2026-7069",
+        "GO-2026-7068",
+        "GO-2026-7066",
+        "GO-2026-7057",
+        "GO-2026-7056",
+        "GO-2026-7040"
+      ]
     }
   ],
   "toolchainSecurityUpdate": {
@@ -158,7 +181,7 @@
     {
       "module": "github.com/livekit/protocol",
       "version": "v1.50.1",
-      "latestReviewed": "v1.54.0",
+      "latestReviewed": "v1.56.0",
       "consumer": "github.com/owenewans/owenlivekit/v2 v2.18.2",
       "reason": "Protocol 1.51+ changes the TransferSIPParticipant response expected by the current SDK. The compatible version remains pinned; no reachable advisory was reported by the dependency checks."
     },
